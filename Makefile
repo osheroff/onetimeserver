@@ -12,7 +12,7 @@ release: onetimeserver-crossbuild
 	(cd onetimeserver-binaries && git commit -am 'update onetimeserver-bins' && git push)
 
 onetimeserver-crossbuild:
-	env GOOS=linux GOARCH=386 go build -o onetimeserver-binaries/onetimeserver-go/linux/onetimeserver-go cmd/onetimeserver-go/main.go
+	env GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o onetimeserver-binaries/onetimeserver-go/linux/onetimeserver-go cmd/onetimeserver-go/main.go
 	env GOOS=darwin GOARCH=amd64 go build -o onetimeserver-binaries/onetimeserver-go/darwin/onetimeserver-go cmd/onetimeserver-go/main.go
 
 install-local:
